@@ -14,7 +14,13 @@ import { SocketService } from './socket.service';
 
 @WebSocketGateway({
   cors: {
-    origin: process.env.SOCKET_CORS_ORIGIN || 'http://localhost:3000',
+    origin: [
+      process.env.SOCKET_CORS_ORIGIN || 'http://localhost:3000',
+      'https://*.lovable.app',
+      'https://preview.lovable.app',
+      'http://localhost:3000',
+      'http://localhost:5173',
+    ],
     credentials: true,
   },
   namespace: '/',

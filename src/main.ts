@@ -24,7 +24,13 @@ async function bootstrap() {
 
   // CORS configuration
   app.enableCors({
-    origin: configService.get('SOCKET_CORS_ORIGIN', 'http://localhost:3000'),
+    origin: [
+      configService.get('SOCKET_CORS_ORIGIN', 'http://localhost:3000'),
+      'https://*.lovable.app',
+      'https://preview.lovable.app',
+      'http://localhost:3000',
+      'http://localhost:5173', // Vite dev server
+    ],
     credentials: true,
   });
 
