@@ -1,0 +1,364 @@
+### The Feed Lies API Examples
+### Make sure to replace {baseUrl} with your actual server URL (e.g., http://localhost:3000)
+
+@baseUrl = http://localhost:3000/api/v1
+@authToken = your-jwt-token-here
+
+### 1. Authentication
+
+### Send magic link
+POST {{baseUrl}}/auth/magic-link/send
+Content-Type: application/json
+
+{
+  "email": "test@example.com"
+}
+
+### Verify magic link (replace with actual token from email)
+GET {{baseUrl}}/auth/magic-link/verify?token=your-magic-link-token
+
+### Connect wallet
+POST {{baseUrl}}/auth/wallet/connect
+Content-Type: application/json
+
+{
+  "wallet": "0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6",
+  "signature": "0x1234567890abcdef...",
+  "message": "Sign this message to connect your wallet to The Feed Lies",
+  "handle": "crypto_trader_123"
+}
+
+### Get current user profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{authToken}}
+
+### 2. Users
+
+### Get user profile
+GET {{baseUrl}}/users/profile
+Authorization: Bearer {{authToken}}
+
+### Update user profile
+PUT {{baseUrl}}/users/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "handle": "new_handle",
+  "avatarUrl": "https://example.com/avatar.jpg"
+}
+
+### Get user stats
+GET {{baseUrl}}/users/stats
+Authorization: Bearer {{authToken}}
+
+### Get user inventory
+GET {{baseUrl}}/users/inventory
+Authorization: Bearer {{authToken}}
+
+### Get leaderboard
+GET {{baseUrl}}/users/leaderboard?type=xp&limit=100
+Authorization: Bearer {{authToken}}
+
+### 3. Feed
+
+### Get next feed items
+GET {{baseUrl}}/feed/next?mode=solo&categories=crypto,politics&difficulty=3
+Authorization: Bearer {{authToken}}
+
+### Submit fake item
+POST {{baseUrl}}/feed/submit-fake
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "type": "NEWS",
+  "title": "Breaking: Major Crypto Exchange Hacked",
+  "text": "A major cryptocurrency exchange has been compromised...",
+  "sourceUrl": "https://example.com/news",
+  "author": "John Doe",
+  "categories": ["crypto", "security"],
+  "difficulty": 3
+}
+
+### Get specific feed item
+GET {{baseUrl}}/feed/item/clh1234567890
+Authorization: Bearer {{authToken}}
+
+### Get feed statistics
+GET {{baseUrl}}/feed/stats
+Authorization: Bearer {{authToken}}
+
+### Get available categories
+GET {{baseUrl}}/feed/categories
+
+### 4. Guessing
+
+### Make a guess
+POST {{baseUrl}}/guessing/guess
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "feedItemId": "clh1234567890",
+  "answer": "REAL",
+  "mode": "solo",
+  "clientLatencyMs": 620,
+  "roundToken": "eyJpZCI6ImNsMTIzNDU2Nzg5MCJ9"
+}
+
+### Validate guess token
+POST {{baseUrl}}/guessing/validate-token
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "feedItemId": "clh1234567890"
+}
+
+### 5. Battles
+
+### Create a battle
+POST {{baseUrl}}/battles/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "opponentId": "clh9876543210",
+  "stake": 100,
+  "rounds": 5
+}
+
+### Join a battle
+POST {{baseUrl}}/battles/clh1234567890/join
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "stake": 100
+}
+
+### Start a battle
+POST {{baseUrl}}/battles/clh1234567890/start
+Authorization: Bearer {{authToken}}
+
+### Make a battle guess
+POST {{baseUrl}}/battles/clh1234567890/guess
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "feedItemId": "clh1234567890",
+  "answer": "REAL",
+  "latencyMs": 620,
+  "roundToken": "eyJpZCI6ImNsMTIzNDU2Nzg5MCJ9"
+}
+
+### Get battle details
+GET {{baseUrl}}/battles/clh1234567890
+Authorization: Bearer {{authToken}}
+
+### Get battle state
+GET {{baseUrl}}/battles/clh1234567890/state
+Authorization: Bearer {{authToken}}
+
+### Get active battles
+GET {{baseUrl}}/battles/active?limit=20
+Authorization: Bearer {{authToken}}
+
+### Get battle history
+GET {{baseUrl}}/battles/history?limit=20
+Authorization: Bearer {{authToken}}
+
+### Cancel a battle
+POST {{baseUrl}}/battles/clh1234567890/cancel
+Authorization: Bearer {{authToken}}
+
+### 6. Rewards
+
+### Open a loot box
+POST {{baseUrl}}/rewards/loot-box/open
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "lootBoxId": "clh1234567890"
+}
+
+### Get available loot boxes
+GET {{baseUrl}}/rewards/loot-boxes
+Authorization: Bearer {{authToken}}
+
+### Get user loot boxes
+GET {{baseUrl}}/rewards/loot-boxes/my
+Authorization: Bearer {{authToken}}
+
+### Claim a reward
+POST {{baseUrl}}/rewards/claim
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "rewardType": "xp",
+  "amount": 100
+}
+
+### Get reward history
+GET {{baseUrl}}/rewards/history
+Authorization: Bearer {{authToken}}
+
+### Get rewards leaderboard
+GET {{baseUrl}}/rewards/leaderboard
+Authorization: Bearer {{authToken}}
+
+### Daily check-in
+POST {{baseUrl}}/rewards/daily-checkin
+Authorization: Bearer {{authToken}}
+
+### Get achievements
+GET {{baseUrl}}/rewards/achievements
+Authorization: Bearer {{authToken}}
+
+### Claim achievement
+POST {{baseUrl}}/rewards/achievements/first_guess/claim
+Authorization: Bearer {{authToken}}
+
+### 7. Moderation
+
+### Get pending items
+GET {{baseUrl}}/moderation/pending?limit=20
+Authorization: Bearer {{authToken}}
+
+### Verify an item
+POST {{baseUrl}}/moderation/verify/clh1234567890
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "truth": "FAKE",
+  "sourceNotes": "This is a fabricated story with no real sources",
+  "factLinks": ["https://factcheck.org/example"]
+}
+
+### Get moderation stats
+GET {{baseUrl}}/moderation/stats
+Authorization: Bearer {{authToken}}
+
+### Get moderation queue
+GET {{baseUrl}}/moderation/queue
+Authorization: Bearer {{authToken}}
+
+### Bulk verify items
+POST {{baseUrl}}/moderation/bulk-verify
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "itemIds": ["clh1234567890", "clh9876543210"],
+  "truth": "FAKE"
+}
+
+### Get verification history
+GET {{baseUrl}}/moderation/history?limit=50
+Authorization: Bearer {{authToken}}
+
+### Flag an item
+POST {{baseUrl}}/moderation/flag/clh1234567890
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "reason": "Inappropriate content"
+}
+
+### Get flagged items
+GET {{baseUrl}}/moderation/flagged
+Authorization: Bearer {{authToken}}
+
+### 8. Admin
+
+### Get admin dashboard
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{authToken}}
+
+### Get all users
+GET {{baseUrl}}/admin/users?limit=50&offset=0
+Authorization: Bearer {{authToken}}
+
+### Get all feed items
+GET {{baseUrl}}/admin/feed-items?limit=50&offset=0
+Authorization: Bearer {{authToken}}
+
+### Get all battles
+GET {{baseUrl}}/admin/battles?limit=50&offset=0
+Authorization: Bearer {{authToken}}
+
+### Get analytics
+GET {{baseUrl}}/admin/analytics
+Authorization: Bearer {{authToken}}
+
+### Update feature flags
+POST {{baseUrl}}/admin/feature-flags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "flags": {
+    "battles_enabled": true,
+    "daily_drop_enabled": false,
+    "creator_rooms_enabled": true
+  }
+}
+
+### Get feature flags
+GET {{baseUrl}}/admin/feature-flags
+Authorization: Bearer {{authToken}}
+
+### Impersonate user
+POST {{baseUrl}}/admin/impersonate
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "userId": "clh1234567890"
+}
+
+### Stop impersonation
+POST {{baseUrl}}/admin/stop-impersonation
+Authorization: Bearer {{authToken}}
+
+### 9. WebSocket Events (for testing with WebSocket clients)
+
+### Connect to WebSocket
+# ws://localhost:3000
+
+### Join a room
+# {
+#   "event": "join_room",
+#   "data": {
+#     "roomId": "battle:clh1234567890"
+#   }
+# }
+
+### Leave a room
+# {
+#   "event": "leave_room",
+#   "data": {
+#     "roomId": "battle:clh1234567890"
+#   }
+# }
+
+### Make a battle guess
+# {
+#   "event": "battle_guess",
+#   "data": {
+#     "battleId": "clh1234567890",
+#     "feedItemId": "clh1234567890",
+#     "answer": "REAL",
+#     "latencyMs": 620
+#   }
+# }
